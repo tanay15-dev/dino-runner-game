@@ -1,0 +1,1194 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.student-tag {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border: 1px solid #334155;
+}
+
+.scoreboard span {
+  color: #22c55e;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 78%, #65a30d 78%, #4d7c0f 100%);
+  border: 3px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  animation: moveCloud 18s linear infinite;
+}
+
+.cloud-1 {
+  top: 24px;
+  left: 100%;
+  width: 70px;
+  height: 22px;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 140%;
+  width: 50px;
+  height: 16px;
+  animation-duration: 24s;
+}
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+/* डायनासोर की पोजीशन और दौड़ने का एनीमेशन */
+.dino {
+  position: absolute;
+  bottom: 48px;
+  left: 55px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dino.running {
+  animation: dinoStep 0.25s infinite alternate;
+}
+
+@keyframes dinoStep {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-3px); }
+}
+
+/* कैक्टस बाधा */
+.obstacle {
+  position: absolute;
+  bottom: 48px;
+  left: 720px;
+  width: 34px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.overlay h2 {
+  font-size: 1.75rem;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.overlay p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+button, select {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#startBtn { background: #22c55e; color: #052e16; }
+#restartBtn { background: #f59e0b; color: #451a03; }
+#resetBtn { background: #ef4444; color: #ffffff; }
+#difficultySelect { background: #334155; color: #f8fafc; }
+
+.instructions {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .game-area { height: 200px; }
+  h1 { font-size: 1.5rem; }
+}

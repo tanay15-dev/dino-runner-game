@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Runner - Tanay Waghe (0818CS241335)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>🦖 Jumping Dinosaur Game</h1>
+    <p class="student-tag">Created by: Tanay Waghe | Enrollment No: 0818CS241335</p>
+
+    <div class="scoreboard">
+      <div>Score: <span id="scoreDisplay">0</span></div>
+      <div>High Score: <span id="highScoreDisplay">0</span></div>
+      <div>Level: <span id="levelDisplay">Easy</span></div>
+    </div>
+
+    <div class="game-area" id="gameArea">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+
+      <!-- असली डायनासोर (SVG T-Rex) -->
+      <div class="dino" id="dino">
+        <svg viewBox="0 0 64 64" width="54" height="54" xmlns="http://w3.org">
+          <!-- पूँछ और शरीर -->
+          <path d="M8 34 L16 34 L16 28 L24 28 L24 20 L32 20 L32 8 L54 8 L54 22 L42 22 L42 26 L50 26 L50 30 L40 30 L40 36 L46 36 L46 40 L40 40 L40 48 L34 48 L34 58 L28 58 L28 48 L22 48 L22 58 L16 58 L16 44 L8 44 Z" fill="#15803d"/>
+          <!-- आँख -->
+          <rect x="38" y="12" width="4" height="4" fill="#ffffff"/>
+          <!-- पेट की शेडिंग -->
+          <rect x="26" y="28" width="10" height="16" fill="#22c55e"/>
+        </svg>
+      </div>
+
+      <!-- असली कैक्टस बाधा (SVG Cactus) -->
+      <div class="obstacle" id="obstacle">
+        <svg viewBox="0 0 40 60" width="34" height="52" xmlns="http://w3.org">
+          <path d="M16 4 H24 V58 H16 Z M6 18 H12 V34 H16 V28 H12 V18 Z M28 14 H34 V30 H24 V24 H28 Z" fill="#dc2626"/>
+          <rect x="18" y="4" width="4" height="54" fill="#ef4444"/>
+        </svg>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <h2 id="overlayTitle">Ready to Run?</h2>
+        <p id="overlayMessage">Click "Start Game" or press Spacebar to begin!</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="difficultySelect" aria-label="Select Difficulty">
+        <option value="5">Difficulty: Easy</option>
+        <option value="7">Difficulty: Medium</option>
+        <option value="10">Difficulty: Hard</option>
+      </select>
+      <button id="startBtn">Start Game</button>
+      <button id="restartBtn">Restart</button>
+      <button id="resetBtn">Reset High Score</button>
+    </div>
+
+    <div class="instructions">
+      <strong>Controls:</strong> Press <strong>Spacebar</strong>, <strong>Up Arrow</strong>, or <strong>Click/Tap</strong> inside the game screen to make the dinosaur jump over cacti. Every obstacle cleared gives <strong>+10 points</strong>!
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
